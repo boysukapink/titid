@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LP GENERATOR STUDIO — Master Template System</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="studio-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand-lockup">
+        <div class="brand-emblem">LP</div>
+        <div>
+          <div class="brand-title">LP GENERATOR STUDIO</div>
+          <div class="brand-sub">Master Template Engine · Template = Design · AI = Content · User = Data</div>
+        </div>
+      </div>
+      <nav class="main-nav" role="tablist">
+        <button class="nav-btn active" data-tab="generate">🚀 Generate</button>
+        <button class="nav-btn" data-tab="bulk">📦 Multi &amp; Bulk CSV</button>
+        <button class="nav-btn" data-tab="templates">🧩 Template Manager</button>
+        <button class="nav-btn" data-tab="outputs">📁 Outputs <span class="nav-pill" id="navOutputCount">0</span></button>
+        <button class="nav-btn" data-tab="settings">⚙️ Settings</button>
+      </nav>
+    </header>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Main Content -->
+    <main class="studio-main">
+
+      <!-- =========================================================
+           TAB 1: GENERATE WORKFLOW (MAIN)
+      ========================================================== -->
+      <section id="tab-generate" class="tab-panel active">
+        <!-- 8-Step Workflow Strip -->
+        <div class="workflow-bar" id="workflowBar">
+          <a href="#sec-template" class="wf-step active"><span class="wf-num">1</span> Select Template</a>
+          <a href="#sec-brand" class="wf-step"><span class="wf-num">2</span> Brand &amp; Domain</a>
+          <a href="#sec-seo" class="wf-step"><span class="wf-num">3</span> SEO / Keyword</a>
+          <a href="#sec-article" class="wf-step"><span class="wf-num">4</span> Article</a>
+          <a href="#sec-images" class="wf-step"><span class="wf-num">5</span> Images</a>
+          <a href="#sec-generate-action" class="wf-step"><span class="wf-num">6</span> Generate</a>
+          <a href="#sec-result" class="wf-step"><span class="wf-num">7</span> Preview</a>
+          <a href="#sec-result" class="wf-step"><span class="wf-num">8</span> Export</a>
+        </div>
+
+        <!-- STEP 1: SELECT TEMPLATE -->
+        <div class="studio-card" id="sec-template">
+          <div class="card-header">
+            <div>
+              <div class="step-kicker">STEP 1 · MASTER TEMPLATE LOCK</div>
+              <h2>SELECT TEMPLATE</h2>
+              <p class="card-desc">Pilih salah satu dari 5 Master Template (atau template duplikat). Struktur HTML &amp; desain template terkunci 100% — hanya data, brand, gambar, artikel, dan SEO yang berubah.</p>
+            </div>
+            <div class="header-actions">
+              <span class="selected-indicator" id="selectedTemplateBadge">✓ SELECTED: Template 01</span>
+            </div>
+          </div>
+
+          <div class="template-grid" id="selectorTemplateGrid">
+            <!-- Rendered dynamically -->
+          </div>
+
+          <!-- Detected Template Variables Bar -->
+          <div class="vars-panel" id="selectedTemplateVarsPanel">
+            <div class="vars-panel-head">
+              <strong>TEMPLATE VARIABLES TERDETEKSI</strong>
+              <span class="muted" id="selectedTemplateVarsMeta">Memuat placeholder...</span>
+            </div>
+            <div class="vars-chips" id="selectedTemplateVarsList"></div>
+            <div id="customVarsContainer" class="custom-vars-grid hidden"></div>
+          </div>
+        </div>
+
+        <!-- STEP 2: BRAND, DOMAIN, LOGO, FAVICON -->
+        <div class="studio-card" id="sec-brand">
+          <div class="card-header">
+            <div>
+              <div class="step-kicker">STEP 2 · BRAND &amp; DOMAIN REPLACEMENT</div>
+              <h2>BRAND, DOMAIN, LOGO &amp; FAVICON</h2>
+              <p class="card-desc">Seluruh placeholder <code>{{BRAND_NAME}}</code>, <code>{{DOMAIN}}</code>, canonical, OG URL, Schema URL, logo, dan favicon terganti otomatis tanpa sisa brand lama.</p>
+            </div>
+          </div>
+
+          <div class="form-grid cols-2">
+            <div class="field">
+              <label for="inpBrand">BRAND NAME <span class="req">*</span></label>
+              <input type="text" id="inpBrand" placeholder="Contoh: KUDawin777" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="inpDomain">DOMAIN / CANONICAL URL <span class="req">*</span></label>
+              <input type="text" id="inpDomain" placeholder="Contoh: https://kudawin777.net/">
+            </div>
+            <div class="field">
+              <label for="inpAmpUrl">AMP URL (<code>{{AMP_URL}}</code>) <span class="mini-tag">⚡ AMP Ready</span></label>
+              <input type="text" id="inpAmpUrl" placeholder="Contoh: https://kudawin777.pages.dev/ (kosong = domain/amp/)">
+            </div>
+            <div class="field">
+              <label for="inpCtaUrl">CTA / LOGIN / DAFTAR URL (Opsional)</label>
+              <input type="text" id="inpCtaUrl" placeholder="Kosongkan untuk otomatis mengikuti AMP URL">
+            </div>
+          </div>
+
+          <div class="form-grid cols-2 mt-16">
+            <div class="asset-box">
+              <div class="asset-box-head">
+                <label for="inpLogoUrl">LOGO (Prioritas: 1. URL · 2. Upload · 3. Auto SVG)</label>
+                <span class="mini-tag" id="logoModeBadge">Auto SVG</span>
+              </div>
+              <input type="text" id="inpLogoUrl" placeholder="https://domain.com/logo.webp (kosongkan = Auto Generate SVG)">
+              <div class="upload-row">
+                <label class="btn btn-sm btn-ghost upload-label">
+                  📤 Upload Logo
+                  <input type="file" id="inpLogoFile" accept="image/*" hidden>
+                </label>
+                <button type="button" class="btn btn-sm btn-ghost hidden" id="btnClearLogoUpload">Hapus Upload</button>
+                <span class="muted small" id="logoFileStatus">Tidak ada upload — akan generate {{BRAND_NAME}}.svg</span>
+              </div>
+            </div>
+
+            <div class="asset-box">
+              <div class="asset-box-head">
+                <label for="inpFaviconUrl">FAVICON (URL / Upload / Auto Initials SVG + ICO)</label>
+                <span class="mini-tag" id="faviconModeBadge">Auto SVG + ICO</span>
+              </div>
+              <input type="text" id="inpFaviconUrl" placeholder="https://domain.com/favicon.webp (kosongkan = Auto Initials)">
+              <div class="upload-row">
+                <label class="btn btn-sm btn-ghost upload-label">
+                  📤 Upload Favicon
+                  <input type="file" id="inpFaviconFile" accept="image/*" hidden>
+                </label>
+                <button type="button" class="btn btn-sm btn-ghost hidden" id="btnClearFaviconUpload">Hapus Upload</button>
+                <span class="muted small" id="faviconFileStatus">Auto generate favicon.svg &amp; favicon.ico dari inisial brand</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 3: SEO / KEYWORD + TITLE & META DESCRIPTION GENERATORS -->
+        <div class="studio-card" id="sec-seo">
+          <div class="card-header">
+            <div>
+              <div class="step-kicker">STEP 3 · SEO, TITLE &amp; META DESCRIPTION GENERATOR</div>
+              <h2>SEO / KEYWORD &amp; META GENERATOR</h2>
+              <p class="card-desc">Title &amp; Meta Description dihasilkan berbeda sesuai karakter template yang dipilih (natural, bebas keyword stuffing).</p>
+            </div>
+          </div>
+
+          <div class="form-grid cols-3">
+            <div class="field">
+              <label for="inpKeyword">PRIMARY KEYWORD</label>
+              <input type="text" id="inpKeyword" placeholder="Contoh: KUDawin777">
+            </div>
+            <div class="field">
+              <label for="inpTopic">TOPIC</label>
+              <input type="text" id="inpTopic" placeholder="Contoh: Landing page brand KUDawin777">
+            </div>
+            <div class="field">
+              <label for="inpTitleStyle">STYLE TITLE</label>
+              <select id="inpTitleStyle">
+                <option value="balanced">Balanced (Sesuai Karakter Template)</option>
+                <option value="conversion">Conversion / Action Focused</option>
+                <option value="editorial">Editorial / Panduan Lengkap</option>
+                <option value="short">Short &amp; Punchy</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid cols-2 mt-12">
+            <div class="field">
+              <label for="inpSecondaryKeywords">SECONDARY KEYWORDS (Pisahkan dengan koma)</label>
+              <input type="text" id="inpSecondaryKeywords" placeholder="kudawin777 resmi, akses kudawin777, layanan kudawin777">
+            </div>
+            <div class="field">
+              <label for="inpCtaText">CTA BUTTON TEXT (Opsional)</label>
+              <input type="text" id="inpCtaText" placeholder="Contoh: DAFTAR KUDawin777">
+            </div>
+          </div>
+
+          <!-- Title Generator -->
+          <div class="gen-subblock mt-16">
+            <div class="gen-subblock-head">
+              <div>
+                <h3>TITLE GENERATOR (5 Variasi Khusus Template Aktif)</h3>
+                <span class="muted small">Klik <strong>[Use Title]</strong> pada variasi yang paling cocok, atau ketik manual.</span>
+              </div>
+              <button type="button" class="btn btn-sm btn-accent" id="btnGenTitles">✨ Generate 5 Titles</button>
+            </div>
+            <div class="field mt-10">
+              <label for="inpMetaTitle">META TITLE &amp; H1 AKTIF</label>
+              <input type="text" id="inpMetaTitle" placeholder="Kosongkan untuk auto-generate saat klik Generate Website">
+            </div>
+            <div id="titlesList" class="option-list"></div>
+          </div>
+
+          <!-- Meta Description Generator -->
+          <div class="gen-subblock mt-16">
+            <div class="gen-subblock-head">
+              <div>
+                <h3>META DESCRIPTION GENERATOR (5 Variasi Natural)</h3>
+                <span class="muted small">Klik <strong>[Use Description]</strong> untuk memakai deskripsi terpilih.</span>
+              </div>
+              <button type="button" class="btn btn-sm btn-accent" id="btnGenDescriptions">✨ Generate 5 Descriptions</button>
+            </div>
+            <div class="field mt-10">
+              <label for="inpMetaDescription">META DESCRIPTION AKTIF <span class="char-counter" id="metaDescCounter">0 karakter</span></label>
+              <textarea id="inpMetaDescription" rows="2" placeholder="Kosongkan untuk auto-generate saat klik Generate Website"></textarea>
+            </div>
+            <div id="descriptionsList" class="option-list"></div>
+          </div>
+        </div>
+
+        <!-- STEP 4: ARTICLE & VARIATIONS -->
+        <div class="studio-card" id="sec-article">
+          <div class="card-header">
+            <div>
+              <div class="step-kicker">STEP 4 · ARTICLE &amp; VARIATION ENGINE</div>
+              <h2>ARTICLE INPUT &amp; GENERATOR</h2>
+              <p class="card-desc">Gunakan artikel sudah jadi (<strong>tidak akan diubah AI</strong>), brief artikel, atau reference article dengan 1 / 3 / 5 variasi.</p>
+            </div>
+          </div>
+
+          <div class="mode-tabs" id="articleModeTabs">
+            <button type="button" class="mode-tab active" data-mode="ready">📄 A. Artikel Sudah Jadi (Utuh)</button>
+            <button type="button" class="mode-tab" data-mode="brief">📝 B. Brief Artikel</button>
+            <button type="button" class="mode-tab" data-mode="reference">🔗 C. Reference / AI Generate</button>
+          </div>
+
+          <div id="articlePanelReady" class="article-mode-panel">
+            <div class="upload-row mb-8">
+              <label class="btn btn-sm btn-ghost upload-label">
+                📂 Upload File Artikel (.txt / .html / .md)
+                <input type="file" id="inpArticleFile" accept=".txt,.html,.htm,.md" hidden>
+              </label>
+              <span class="muted small">Jika kolom ini diisi, isi artikel Anda <strong>TIDAK</strong> akan diubah otomatis oleh AI.</span>
+            </div>
+            <textarea id="inpReadyArticle" rows="7" placeholder="Paste artikel sudah jadi (teks biasa atau HTML). Biarkan kosong jika ingin AI menghasilkan artikel otomatis saat Generate Website..."></textarea>
+          </div>
+
+          <div id="articlePanelBrief" class="article-mode-panel hidden">
+            <label for="inpArticleBrief">BRIEF / POIN UTAMA ARTIKEL</label>
+            <textarea id="inpArticleBrief" rows="5" placeholder="Tuliskan poin-poin penting, keunggulan brand, atau pesan utama yang ingin dimasukkan ke artikel..."></textarea>
+          </div>
+
+          <div id="articlePanelReference" class="article-mode-panel hidden">
+            <label for="inpArticleReference">REFERENCE ARTICLE (Opsional — AI akan membuat artikel baru yang unik)</label>
+            <textarea id="inpArticleReference" rows="5" placeholder="Paste contoh artikel referensi atau kosongkan agar AI menulis berdasarkan Brand, Keyword, Topic &amp; Template..."></textarea>
+          </div>
+
+          <div class="variation-bar mt-12">
+            <div class="variation-controls">
+              <label for="selVariations">GENERATE ARTICLE VARIATION:</label>
+              <select id="selVariations">
+                <option value="1">1 Variation</option>
+                <option value="3" selected>3 Variations</option>
+                <option value="5">5 Variations</option>
+              </select>
+              <button type="button" class="btn btn-accent" id="btnGenArticle">✨ Generate Article</button>
+            </div>
+            <span class="muted small" id="activeArticleStatus">Belum ada variasi dipilih</span>
+          </div>
+
+          <div id="articleVariationsList" class="variation-cards"></div>
+        </div>
+
+        <!-- STEP 5: IMAGES -->
+        <div class="studio-card" id="sec-images">
+          <div class="card-header">
+            <div>
+              <div class="step-kicker">STEP 5 · IMAGE &amp; CONTEXTUAL ALT SYSTEM</div>
+              <h2>IMAGES &amp; ALT TEXT</h2>
+              <p class="card-desc">Masukkan URL gambar untuk <code>{{HERO_IMAGE}}</code> dan gambar pendukung. Alt text otomatis dibuat sesuai konteks brand (tidak pernah <code>alt="image"</code>).</p>
+            </div>
+          </div>
+
+          <div class="form-grid cols-2">
+            <div class="field">
+              <label for="inpHeroImage">HERO IMAGE URL (<code>{{HERO_IMAGE}}</code>)</label>
+              <input type="text" id="inpHeroImage" placeholder="https://domain.com/hero.webp (kosongkan = Auto SVG Banner)">
+            </div>
+            <div class="field">
+              <label for="inpImageAlt">HERO IMAGE ALT TEXT (Otomatis Kontekstual)</label>
+              <input type="text" id="inpImageAlt" placeholder="Contoh: KUDawin777 landing page resmi">
+            </div>
+          </div>
+          <div class="form-grid cols-3 mt-12">
+            <div class="field">
+              <label for="inpImage1">IMAGE 1 URL (<code>{{IMAGE_1}}</code>)</label>
+              <input type="text" id="inpImage1" placeholder="https://domain.com/image1.webp (opsional)">
+            </div>
+            <div class="field">
+              <label for="inpImage2">IMAGE 2 URL (<code>{{IMAGE_2}}</code>)</label>
+              <input type="text" id="inpImage2" placeholder="https://domain.com/image2.webp (opsional)">
+            </div>
+            <div class="field">
+              <label for="inpImage3">IMAGE 3 URL (<code>{{IMAGE_3}}</code>)</label>
+              <input type="text" id="inpImage3" placeholder="https://domain.com/image3.webp (opsional)">
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 6: ONE CLICK GENERATION BAR -->
+        <div class="generate-cta-banner" id="sec-generate-action">
+          <div class="cta-summary">
+            <div class="cta-summary-title">SIAP GENERATE WEBSITE</div>
+            <div class="cta-summary-pills" id="preGenSummary">
+              <span>Template: <strong id="sumTpl">Template 01</strong></span>
+              <span>Brand: <strong id="sumBrand">-</strong></span>
+              <span>Domain: <strong id="sumDomain">-</strong></span>
+              <span>AMP: <strong id="sumAmp">(Auto /amp/)</strong></span>
+            </div>
+          </div>
+          <div class="cta-actions">
+            <button type="button" class="btn btn-lg btn-primary" id="btnGenerateWebsite">🚀 GENERATE WEBSITE</button>
+            <button type="button" class="btn btn-lg btn-secondary" id="btnGenerateAllTemplates">⚡ GENERATE USING ALL TEMPLATES</button>
+          </div>
+        </div>
+
+        <!-- STEP 7 & 8: GENERATION COMPLETE + USER CONTROL + PREVIEW + EXPORT -->
+        <div class="studio-card hidden" id="sec-result">
+          <div class="result-banner">
+            <div>
+              <div class="step-kicker success-text">STEP 7 &amp; 8 · READY TO PREVIEW &amp; EXPORT</div>
+              <h2 id="resultHeadline">GENERATION COMPLETE</h2>
+              <p class="card-desc" id="resultPathInfo"></p>
+            </div>
+            <div class="result-buttons">
+              <button type="button" class="btn btn-primary" id="btnResultPreview">👁️ PREVIEW</button>
+              <button type="button" class="btn btn-secondary" id="btnResultPreviewAmp">⚡ PREVIEW AMP</button>
+              <button type="button" class="btn btn-secondary" id="btnResultOpenFolder">📂 OPEN FOLDER</button>
+              <a class="btn btn-accent" id="btnResultExportZip" href="#" download>📦 EXPORT ZIP</a>
+              <button type="button" class="btn btn-ghost" id="btnResultGenerateAgain">🔄 GENERATE AGAIN</button>
+            </div>
+          </div>
+
+          <!-- Status Summary Strip -->
+          <div class="status-pills-grid" id="resultStatusPills"></div>
+
+          <!-- 12-Item Generation Checklist -->
+          <div class="checklist-grid" id="resultChecklist"></div>
+
+          <!-- Multi-template Result Cards (if generated with ALL templates) -->
+          <div id="multiResultContainer" class="hidden mt-16">
+            <div class="gen-subblock-head">
+              <h3>HASIL MULTI-TEMPLATE GENERATION</h3>
+              <button type="button" class="btn btn-sm btn-accent" id="btnExportMultiZip">📦 EXPORT SEMUA KE 1 ZIP</button>
+            </div>
+            <div id="multiResultGrid" class="multi-result-grid"></div>
+          </div>
+
+          <!-- User Control Editor + Live Embedded Preview -->
+          <div class="user-control-split mt-20" id="userControlPanel">
+            <div class="editor-column">
+              <div class="gen-subblock-head">
+                <div>
+                  <h3>✏️ USER CONTROL EDITOR (Edit Sebelum Export)</h3>
+                  <span class="muted small">AI tidak mengunci hasil. Edit bagian mana saja lalu klik <strong>[UPDATE PREVIEW]</strong>.</span>
+                </div>
+                <button type="button" class="btn btn-primary" id="btnUpdatePreview">🔄 UPDATE PREVIEW</button>
+              </div>
+
+              <div class="field mt-12">
+                <label for="editTitle">TITLE (<code>{{META_TITLE}}</code>)</label>
+                <input type="text" id="editTitle">
+              </div>
+              <div class="field mt-10">
+                <label for="editH1">HEADING H1 (<code>{{H1}}</code>)</label>
+                <input type="text" id="editH1">
+              </div>
+              <div class="field mt-10">
+                <label for="editDescription">META DESCRIPTION (<code>{{META_DESCRIPTION}}</code>)</label>
+                <textarea id="editDescription" rows="2"></textarea>
+              </div>
+              <div class="field mt-10">
+                <label for="editIntro">INTRODUCTION (<code>{{INTRO}}</code>)</label>
+                <textarea id="editIntro" rows="2"></textarea>
+              </div>
+              <div class="field mt-10">
+                <label for="editArticle">ARTICLE HTML (<code>{{ARTICLE}}</code>)</label>
+                <textarea id="editArticle" rows="8" class="mono"></textarea>
+              </div>
+              <div class="form-grid cols-2 mt-10">
+                <div class="field">
+                  <label for="editAmpUrl">AMP URL (<code>{{AMP_URL}}</code>)</label>
+                  <input type="text" id="editAmpUrl">
+                </div>
+                <div class="field">
+                  <label for="editCtaUrl">CTA URL (<code>{{CTA_URL}}</code>)</label>
+                  <input type="text" id="editCtaUrl">
+                </div>
+              </div>
+              <div class="form-grid cols-2 mt-10">
+                <div class="field">
+                  <label for="editCta">CTA TEXT (<code>{{CTA_TEXT}}</code>)</label>
+                  <input type="text" id="editCta">
+                </div>
+                <div class="field">
+                  <label for="editHeroImage">HERO IMAGE URL (<code>{{HERO_IMAGE}}</code>)</label>
+                  <input type="text" id="editHeroImage">
+                </div>
+              </div>
+              <div class="field mt-10">
+                <label for="editImageAlt">IMAGE ALT (<code>{{IMAGE_ALT}}</code>)</label>
+                <input type="text" id="editImageAlt">
+              </div>
+
+              <!-- FAQ Editor -->
+              <div class="mt-12">
+                <div class="gen-subblock-head">
+                  <label>FAQ LIST (<code>{{FAQ}}</code> + FAQ Schema)</label>
+                  <button type="button" class="btn btn-sm btn-ghost" id="btnAddFaqRow">+ Tambah FAQ</button>
+                </div>
+                <div id="editFaqList" class="faq-editor-list"></div>
+              </div>
+            </div>
+
+            <div class="preview-column">
+              <div class="preview-toolbar">
+                <div class="device-switcher" id="inlineModeSwitcher">
+                  <button type="button" class="dev-btn active" data-pmode="html">🌐 Main HTML</button>
+                  <button type="button" class="dev-btn" data-pmode="amp">⚡ AMP Page</button>
+                </div>
+                <div class="device-switcher" id="inlineDeviceSwitcher">
+                  <button type="button" class="dev-btn active" data-device="desktop">🖥️ Desktop</button>
+                  <button type="button" class="dev-btn" data-device="tablet">📱 Tablet</button>
+                  <button type="button" class="dev-btn" data-device="mobile">📲 Mobile</button>
+                </div>
+              </div>
+              <div class="iframe-stage" id="inlinePreviewStage">
+                <iframe id="inlinePreviewFrame" title="Live Generated Website Preview"></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           TAB 2: MULTI TEMPLATE & BULK CSV GENERATION
+      ========================================================== -->
+      <section id="tab-bulk" class="tab-panel">
+        <div class="studio-card">
+          <div class="card-header">
+            <div>
+              <div class="step-kicker">BULK GENERATION · CSV IMPORT</div>
+              <h2>BULK WEBSITE GENERATOR (CSV)</h2>
+              <p class="card-desc">Import daftar brand &amp; domain lewat CSV untuk menghasilkan puluhan website sekaligus menggunakan 1 template terpilih atau SEMUA template aktif.</p>
+            </div>
+            <div class="header-actions">
+              <button type="button" class="btn btn-sm btn-ghost" id="btnLoadSampleCsv">📋 Isi Contoh CSV</button>
+              <label class="btn btn-sm btn-secondary upload-label">
+                📂 Upload File .CSV
+                <input type="file" id="inpCsvFile" accept=".csv,.txt" hidden>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-grid cols-2">
+            <div class="field">
+              <label for="selBulkTemplate">PILIH TEMPLATE TARGET</label>
+              <select id="selBulkTemplate">
+                <option value="ALL">ALL ACTIVE TEMPLATES (Generate ke semua template)</option>
+              </select>
+            </div>
+            <div class="field" style="display:flex;align-items:flex-end;">
+              <button type="button" class="btn btn-primary btn-block" id="btnRunBulk">🚀 GENERATE BULK</button>
+            </div>
+          </div>
+
+          <div class="field mt-12">
+            <label for="inpBulkCsv">FORMAT CSV: <code>brand,domain,amp_url,keyword,title,description,article,logo,hero_image</code></label>
+            <textarea id="inpBulkCsv" rows="10" class="mono" placeholder="brand,domain,amp_url,keyword,title,description,article,logo,hero_image&#10;KUDawin777,https://kudawin777.net/,https://kudawin777.pages.dev/,KUDawin777,,,,,&#10;NAGAWIN,https://nagawin.net/,https://nagawin.pages.dev/,NAGAWIN,,,,,&#10;ULTI288,https://ulti288.net/,https://ulti288.pages.dev/,ULTI288,,,,,"></textarea>
+          </div>
+
+          <div id="bulkResultPanel" class="hidden mt-16">
+            <div class="gen-subblock-head">
+              <h3 id="bulkResultSummary">HASIL BULK GENERATION</h3>
+              <button type="button" class="btn btn-sm btn-accent" id="btnExportBulkZip">📦 EXPORT SEMUA HASIL BULK (.ZIP)</button>
+            </div>
+            <div class="table-wrap mt-10">
+              <table class="studio-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Brand</th>
+                    <th>Domain</th>
+                    <th>Template</th>
+                    <th>Output Folder</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="bulkResultTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           TAB 3: TEMPLATE MANAGER
+      ========================================================== -->
+      <section id="tab-templates" class="tab-panel">
+        <div class="studio-card">
+          <div class="card-header">
+            <div>
+              <div class="step-kicker">MASTER &amp; CUSTOM TEMPLATE MANAGER</div>
+              <h2>TEMPLATE MANAGER</h2>
+              <p class="card-desc">Kelola 5 Master Template Anda + template hasil duplikat atau import. Template Master dilindungi dari penghapusan tidak sengaja.</p>
+            </div>
+            <div class="header-actions">
+              <button type="button" class="btn btn-primary" id="btnOpenImportModal">📥 Import Template Baru</button>
+            </div>
+          </div>
+
+          <div id="managerTemplateList" class="manager-list"></div>
+        </div>
+
+        <!-- Template Code & Variable Editor Drawer -->
+        <div class="studio-card hidden" id="templateEditorCard">
+          <div class="card-header">
+            <div>
+              <div class="step-kicker">TEMPLATE EDITOR &amp; VARIABLE DETECTOR</div>
+              <h2 id="tplEditorTitle">Edit Template</h2>
+              <p class="card-desc">Perubahan hanya disimpan jika Anda menekan Simpan. Gunakan tombol Validate Template sebelum menggunakan template yang diedit.</p>
+            </div>
+            <div class="header-actions">
+              <button type="button" class="btn btn-sm btn-secondary" id="btnTplValidate">✅ Validate Template</button>
+              <button type="button" class="btn btn-sm btn-primary" id="btnTplSave">💾 Simpan Perubahan</button>
+              <button type="button" class="btn btn-sm btn-ghost" id="btnTplCloseEditor">✕ Tutup</button>
+            </div>
+          </div>
+
+          <div class="form-grid cols-3">
+            <div class="field">
+              <label for="tplEditName">Nama Template</label>
+              <input type="text" id="tplEditName">
+            </div>
+            <div class="field">
+              <label for="tplEditDesc">Deskripsi</label>
+              <input type="text" id="tplEditDesc">
+            </div>
+            <div class="field">
+              <label for="tplEditFaqStyle">FAQ Markup Style</label>
+              <select id="tplEditFaqStyle">
+                <option value="lx-accordion">LX Accordion (Template 01 / 05)</option>
+                <option value="ngw-forest">Forest Cyber FAQ (Template 03)</option>
+                <option value="ngw-evanto">Envato Accordion (Template 04)</option>
+                <option value="none">None / Minimal (Template 02)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Detected Variables & Quick Insert -->
+          <div class="vars-panel mt-12">
+            <div class="vars-panel-head">
+              <strong>TEMPLATE VARIABLES (Klik placeholder untuk menyalin / menyisipkan)</strong>
+              <span class="muted small" id="tplEditorVarCount">0 variables</span>
+            </div>
+            <div id="tplEditorVarsChips" class="vars-chips"></div>
+          </div>
+
+          <!-- Quality Validation Result Box -->
+          <div id="tplValidationBox" class="validation-box hidden mt-12"></div>
+
+          <!-- Code Tabs -->
+          <div class="mode-tabs mt-16" id="tplCodeTabs">
+            <button type="button" class="mode-tab active" data-code="html">index.html</button>
+            <button type="button" class="mode-tab" data-code="css">style.css</button>
+            <button type="button" class="mode-tab" data-code="js">script.js</button>
+          </div>
+          <textarea id="tplCodeHtml" rows="18" class="mono code-area"></textarea>
+          <textarea id="tplCodeCss" rows="14" class="mono code-area hidden"></textarea>
+          <textarea id="tplCodeJs" rows="14" class="mono code-area hidden"></textarea>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           TAB 4: OUTPUTS LIBRARY
+      ========================================================== -->
+      <section id="tab-outputs" class="tab-panel">
+        <div class="studio-card">
+          <div class="card-header">
+            <div>
+              <div class="step-kicker">GENERATED WEBSITES</div>
+              <h2>OUTPUT FOLDER LIBRARY</h2>
+              <p class="card-desc" id="outputRootLabel">Semua website siap pakai yang telah digenerate tersimpan di folder <code>/output/</code>.</p>
+            </div>
+            <div class="header-actions">
+              <button type="button" class="btn btn-sm btn-secondary" id="btnRefreshOutputs">🔄 Refresh</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="studio-table">
+              <thead>
+                <tr>
+                  <th>Output Folder</th>
+                  <th>Template</th>
+                  <th>Ukuran</th>
+                  <th>Waktu Generate</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="outputsTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           TAB 5: AI & SETTINGS
+      ========================================================== -->
+      <section id="tab-settings" class="tab-panel">
+        <div class="studio-card">
+          <div class="card-header">
+            <div>
+              <div class="step-kicker">ENGINE SETTINGS</div>
+              <h2>AI CONTENT ENGINE &amp; PREFERENCES</h2>
+              <p class="card-desc">Secara default aplikasi bekerja 100% lokal (offline, cepat, gratis, tanpa API key). Anda dapat menghubungkan Gemini API atau OpenAI-compatible API opsional untuk variasi AI tambahan.</p>
+            </div>
+          </div>
+
+          <div class="form-grid cols-2">
+            <div class="field">
+              <label for="setProvider">AI Content Provider</label>
+              <select id="setProvider">
+                <option value="local">Built-in Local SEO Engine (Offline · Gratis · Tanpa API Key)</option>
+                <option value="gemini">Google Gemini API (Opsional)</option>
+                <option value="openai">OpenAI / Compatible API (Opsional)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="setModel">Model (Opsional untuk Gemini/OpenAI)</label>
+              <input type="text" id="setModel" placeholder="Contoh: gemini-2.0-flash atau gpt-4o-mini">
+            </div>
+            <div class="field">
+              <label for="setApiKey">API Key (Tersimpan lokal di settings.json)</label>
+              <input type="password" id="setApiKey" placeholder="Biarkan kosong jika memakai Built-in Local Engine">
+            </div>
+            <div class="field">
+              <label for="setBaseUrl">Custom Base URL (Khusus OpenAI Compatible)</label>
+              <input type="text" id="setBaseUrl" placeholder="https://api.openai.com/v1">
+            </div>
+          </div>
+
+          <div class="mt-16">
+            <button type="button" class="btn btn-primary" id="btnSaveSettings">💾 Simpan Pengaturan</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       MODAL: LIVE PREVIEW (Desktop / Tablet / Mobile)
+  ========================================================== -->
+  <div id="previewModal" class="modal-backdrop hidden">
+    <div class="modal-shell modal-xl">
+      <div class="modal-head">
+        <div>
+          <strong id="previewModalTitle">Live Template Preview</strong>
+          <span class="muted small" id="previewModalSub">Dummy Preview</span>
+        </div>
+        <div class="device-switcher" id="modalDeviceSwitcher">
+          <button type="button" class="dev-btn active" data-device="desktop">🖥️ Desktop</button>
+          <button type="button" class="dev-btn" data-device="tablet">📱 Tablet (768px)</button>
+          <button type="button" class="dev-btn" data-device="mobile">📲 Mobile (390px)</button>
+        </div>
+        <div class="header-actions">
+          <a id="previewOpenNewTab" href="#" target="_blank" class="btn btn-sm btn-secondary">↗ Tab Baru</a>
+          <button type="button" class="btn btn-sm btn-ghost" id="btnClosePreviewModal">✕ Tutup</button>
+        </div>
+      </div>
+      <div class="modal-preview-body">
+        <div class="iframe-stage modal-stage" id="modalPreviewStage">
+          <iframe id="modalPreviewFrame" title="Template Preview"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: IMPORT TEMPLATE BARU
+  ========================================================== -->
+  <div id="importModal" class="modal-backdrop hidden">
+    <div class="modal-shell">
+      <div class="modal-head">
+        <strong>📥 Import Template HTML Baru</strong>
+        <button type="button" class="btn btn-sm btn-ghost" id="btnCloseImportModal">✕ Tutup</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid cols-2">
+          <div class="field">
+            <label for="impName">Nama Template</label>
+            <input type="text" id="impName" placeholder="Contoh: Template 06 — Landing Corporate">
+          </div>
+          <div class="field">
+            <label for="impFaqStyle">FAQ Style</label>
+            <select id="impFaqStyle">
+              <option value="lx-accordion">Accordion Standard</option>
+              <option value="ngw-forest">Forest FAQ</option>
+              <option value="ngw-evanto">Envato FAQ</option>
+              <option value="none">Tanpa FAQ</option>
+            </select>
+          </div>
+        </div>
+        <div class="field mt-10">
+          <label for="impDesc">Deskripsi</label>
+          <input type="text" id="impDesc" placeholder="Deskripsi singkat desain &amp; kegunaan template">
+        </div>
+        <div class="upload-row mt-10">
+          <label class="btn btn-sm btn-secondary upload-label">
+            📂 Pilih File index.html
+            <input type="file" id="impHtmlFile" accept=".html,.htm" hidden>
+          </label>
+          <span class="muted small">Placeholder <code>{{VAR}}</code> akan dideteksi otomatis setelah import.</span>
+        </div>
+        <div class="field mt-10">
+          <label for="impHtml">Kode HTML (index.html)</label>
+          <textarea id="impHtml" rows="10" class="mono" placeholder="<!DOCTYPE html>..."></textarea>
+        </div>
+        <div class="form-grid cols-2 mt-10">
+          <div class="field">
+            <label for="impCss">CSS Opsional (style.css)</label>
+            <textarea id="impCss" rows="4" class="mono"></textarea>
+          </div>
+          <div class="field">
+            <label for="impJs">JS Opsional (script.js)</label>
+            <textarea id="impJs" rows="4" class="mono"></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-ghost" id="btnCancelImport">Batal</button>
+        <button type="button" class="btn btn-primary" id="btnSubmitImport">📥 Import &amp; Deteksi Placeholder</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

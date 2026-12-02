@@ -1,0 +1,15 @@
+{
+  "name": "lp-generator-studio",
+  "version": "2.0.0",
+  "description": "LP Generator Studio — Master Template System (5 Master Templates + Content/SEO Generator + Bulk CSV + Export ZIP)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "init-templates": "node scripts/init-templates.js",
+    "test": "node scripts/verify-e2e.js",
+    "build:exe": "node scripts/build-exe.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

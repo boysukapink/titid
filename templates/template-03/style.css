@@ -1,0 +1,16 @@
+/* Template 03 — Digital Marketplace Pro — Custom Style Overrides
+ * Master template CSS is preserved intact in index.html.
+ * Add optional overrides below only if needed.
+ */
+.lp-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin: 20px 0;
+}
+.lp-gallery-grid img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  object-fit: cover;
+}

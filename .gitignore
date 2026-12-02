@@ -1,0 +1,10 @@
+# Local generated outputs & private settings
+output/
+settings.json
+node_modules/
+dist/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.log
